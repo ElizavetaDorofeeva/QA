@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>📚 Книга рецептов</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <h1>📚 Книга рецептов</h1>
+      <nav class="nav">
+        <button class="nav-btn active" data-tab="products">🥦 Продукты</button>
+        <button class="nav-btn" data-tab="recipes">🍲 Блюда</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ПРОДУКТЫ -->
+    <section id="products-tab" class="tab-content active">
+      <div class="toolbar">
+        <input type="text" id="p-search" placeholder="🔍 Поиск по названию..." class="search-input" />
+        <select id="p-category" class="filter-select"><option value="">Категория</option></select>
+        <select id="p-cooking" class="filter-select"><option value="">Готовность</option></select>
+        <div class="sort-group">
+          <select id="p-sort" class="filter-select"><option value="">Сортировка</option></select>
+          <select id="p-order" class="filter-select"><option value="asc">↑ По возр.</option><option value="desc">↓ По убыв.</option></select>
+        </div>
+        <div class="flags-group" style="display:flex; gap:10px; align-items:center;">
+          <label style="display:flex; align-items:center; gap:4px;">
+            <input type="checkbox" name="p-flag-filter" value="Веган" />
+            <span>Веган</span>
+          </label>
+          <label style="display:flex; align-items:center; gap:4px;">
+            <input type="checkbox" name="p-flag-filter" value="Без глютена" />
+            <span>Без глютена</span>
+          </label>
+          <label style="display:flex; align-items:center; gap:4px;">
+            <input type="checkbox" name="p-flag-filter" value="Без сахара" />
+            <span>Без сахара</span>
+          </label>
+        </div>
+        <button id="open-p-form" class="btn btn-primary">+ Добавить</button>
+      </div>
+      <div id="p-list" class="grid-list"><div class="loader">Загрузка...</div></div>
+    </section>
+
+    <!-- БЛЮДА -->
+    <section id="recipes-tab" class="tab-content">
+      <div class="toolbar">
+        <input type="text" id="r-search" placeholder="🔍 Поиск блюда..." class="search-input" />
+        <select id="r-category" class="filter-select"><option value="">Категория</option></select>
+        <div class="sort-group">
+          <select id="r-sort" class="filter-select"><option value="">Сортировка</option></select>
+          <select id="r-order" class="filter-select"><option value="asc">↑ По возр.</option><option value="desc">↓ По убыв.</option></select>
+        </div>
+        <div class="flags-group" style="display:flex; gap:10px; align-items:center;">
+          <label style="display:flex; align-items:center; gap:4px;">
+            <input type="checkbox" name="r-flag-filter" value="Веган" />
+            <span>Веган</span>
+          </label>
+          <label style="display:flex; align-items:center; gap:4px;">
+            <input type="checkbox" name="r-flag-filter" value="Без глютена" />
+            <span>Без глютена</span>
+          </label>
+          <label style="display:flex; align-items:center; gap:4px;">
+            <input type="checkbox" name="r-flag-filter" value="Без сахара" />
+            <span>Без сахара</span>
+          </label>
+        </div>
+        <button id="open-r-form" class="btn btn-primary">+ Добавить</button>
+      </div>
+      <div id="r-list" class="grid-list"><div class="loader">Загрузка...</div></div>
+    </section>
+  </main>
+
+  <!-- МОДАЛКИ ФОРМ -->
+  <dialog id="p-modal" class="modal">
+    <form id="p-form" class="modal-form">
+      <div class="modal-header">
+        <h2 id="p-modal-title">Новый продукт</h2>
+        <button type="button" class="close">&times;</button>
+      </div>
+      <input type="hidden" id="p-id" />
+      <div class="form-grid">
+        <input type="text" id="p-name" placeholder="Название *" required minlength="2" />
+        <input type="number" id="p-cal" placeholder="Ккал/100г *" step="0.01" min="0" required />
+        <input type="number" id="p-prot" placeholder="Белки (г) *" step="0.01" min="0" max="100" required />
+        <input type="number" id="p-fat" placeholder="Жиры (г) *" step="0.01" min="0" max="100" required />
+        <input type="number" id="p-carb" placeholder="Углеводы (г) *" step="0.01" min="0" max="100" required />
+        <select id="p-cat-sel" required><option value="">Категория *</option></select>
+        <select id="p-cook-sel" required><option value="">Готовность *</option></select>
+        <input type="text" id="p-photos" placeholder="URL фото (через запятую, макс 5)" />
+        <textarea id="p-comp" placeholder="Описание (текст)" rows="2"></textarea>
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="flag" value="Веган" /> Веган</label>
+          <label><input type="checkbox" name="flag" value="Без глютена" /> Без глютена</label>
+          <label><input type="checkbox" name="flag" value="Без сахара" /> Без сахара</label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-sec close">Отмена</button>
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="r-modal" class="modal">
+    <form id="r-form" class="modal-form">
+      <div class="modal-header">
+        <h2 id="r-modal-title">Новое блюдо</h2>
+        <button type="button" class="close">&times;</button>
+      </div>
+      <input type="hidden" id="r-id" />
+      <div class="form-grid">
+        <input type="text" id="r-name" placeholder="Название * (можно !десерт, !суп...)" required minlength="2" />
+        <input type="number" id="r-portion" placeholder="Размер порции (г) *" step="0.1" min="0.1" required />
+        <input type="number" id="r-cal" placeholder="Ккал/порцию" step="0.01" min="0" />
+        <input type="number" id="r-prot" placeholder="Белки (г)" step="0.01" min="0" max="100" />
+        <input type="number" id="r-fat" placeholder="Жиры (г)" step="0.01" min="0" max="100" />
+        <input type="number" id="r-carb" placeholder="Углеводы (г)" step="0.01" min="0" max="100" />
+        <select id="r-cat-sel"><option value="">Категория (или макрос в названии)</option></select>
+        <input type="text" id="r-photos" placeholder="URL фото (через запятую)" />
+        <div class="recipe-ingredients">
+          <label>Состав блюда *</label>
+          <div id="r-ing-list"></div>
+          <button type="button" id="add-ing" class="btn btn-sm">+ Добавить продукт</button>
+        </div>
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="r-flag" value="Веган" /> Веган</label>
+          <label><input type="checkbox" name="r-flag" value="Без глютена" /> Без глютена</label>
+          <label><input type="checkbox" name="r-flag" value="Без сахара" /> Без сахара</label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-sec close">Отмена</button>
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- МОДАЛКИ ПРОСМОТРА -->
+  <dialog id="p-detail" class="modal detail">
+    <div class="detail-content">
+      <div class="modal-header">
+        <h2 id="d-p-name"></h2>
+        <button class="close" onclick="this.closest('dialog').close()">&times;</button>
+      </div>
+      <div id="d-p-photo" class="detail-img"></div>
+      <div class="detail-grid">
+        <div><strong>Категория:</strong><span id="d-p-cat"></span></div>
+        <div><strong>Готовность:</strong><span id="d-p-cook"></span></div>
+        <div><strong>КБЖУ на 100г:</strong><span id="d-p-nutr"></span></div>
+        <div class="full-width"><strong>Флаги:</strong><span id="d-p-flags"></span></div>
+        <div class="full-width"><strong>Описание:</strong><p id="d-p-comp"></p></div>
+        <div><strong>Создано:</strong><time id="d-p-created"></time></div>
+        <div><strong>Изменено:</strong><time id="d-p-updated"></time></div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="r-detail" class="modal detail">
+    <div class="detail-content">
+      <div class="modal-header">
+        <h2 id="d-r-name"></h2>
+        <button class="close" onclick="this.closest('dialog').close()">&times;</button>
+      </div>
+      <div id="d-r-photo" class="detail-img"></div>
+      <div class="detail-grid">
+        <div><strong>Категория:</strong><span id="d-r-cat"></span></div>
+        <div><strong>Порция:</strong><span id="d-r-portion"></span></div>
+        <div><strong>КБЖУ на порцию:</strong><span id="d-r-nutr"></span></div>
+        <div class="full-width"><strong>Флаги:</strong><span id="d-r-flags"></span></div>
+        <div class="full-width"><strong>Состав:</strong><ul id="d-r-ings"></ul></div>
+        <div><strong>Создано:</strong><time id="d-r-created"></time></div>
+        <div><strong>Изменено:</strong><time id="d-r-updated"></time></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
